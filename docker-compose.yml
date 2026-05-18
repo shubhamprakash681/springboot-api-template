@@ -1,0 +1,41 @@
+version: "3.8"
+
+services:
+  mysql-db:
+    image: mysql:latest
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD}
+      MYSQL_DATABASE: rest_api_template_db
+      MYSQL_USER: ${DB_USERNAME}
+      MYSQL_PASSWORD: ${DB_USER_PASSWORD}
+    ports:
+      - "3306:3306"
+    networks:
+      - myapp_network
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./init-scripts:/docker-entrypoint-initdb.d
+
+  phpmyadmin:
+    image: phpmyadmin:latest
+    container_name: phpmyadmin_ui
+    restart: always
+    environment:
+      PMA_HOST: mysql-db
+      PMA_PORT: 3306
+      PMA_ARBITRARY: 1
+    networks:
+      - myapp_network
+    ports:
+      - "8080:80"
+    depends_on:
+      - mysql-db
+
+volumes:
+  db_data:
+    name: rest_api_template_mysql_data
+
+networks:
+  myapp_network:
+    driver: bridge
