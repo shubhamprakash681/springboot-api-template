@@ -10,7 +10,7 @@
 		<relativePath /> <!-- lookup parent from repository -->
 	</parent>
 	<groupId>com.shubhamp</groupId>
-	<artifactId>practice-proj</artifactId>
+	<artifactId>rest_api_template</artifactId>
 	<version>0.0.1-SNAPSHOT</version>
 	<name />
 	<description />

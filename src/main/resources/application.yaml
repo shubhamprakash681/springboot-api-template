@@ -1,6 +1,6 @@
 spring:
   application:
-    name: practice-proj
+    name: rest_api_template
 
   datasource:
     url: ${DB_URL}
